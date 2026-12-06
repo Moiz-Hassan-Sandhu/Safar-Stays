@@ -75,14 +75,12 @@ Run `npm run lint` and `npm run build` after setup. Then work through these chec
 5. Call `GET /api/admin/bookings` with no session cookie for `401`, then with a customer session cookie for `403`. Use an admin account to add, edit, and delete a test hotel, and confirm a customer reservation.
 6. Show `prisma/schema.prisma`, one Route Handler, one Server Action, `auth.ts`, and `proxy.ts`. Show the seed accounts and their hashed passwords in the approved MongoDB viewer using demo data.
 
-
-## Team and submission
-
-| Registered member | Roll number | Recorded contribution |
+| Member | Roll number | Contribution |
 | --- | --- | --- |
-| Masab Saeed (leader) | 24I-2106 | Confirm with the group after code review and demo preparation |
-| Musawir Altaf | 24I-2134 | Confirm with the group after code review and demo preparation |
-| Moiz Hassan | 24I-2096 | Confirm with the group after code review and demo preparation |
+| Massab Saeed (Group Leader) | 24I-2106 | Project introduction, registration, login and logout, Auth.js credentials flow, and protected-page redirects. Covers the customer admin-access check and the unauthenticated `401` request in Postman. |
+| Musawir Altaf | 24I-2134 | Homepage, destinations, hotel catalogue, search, filtering, sorting, and hotel detail pages. Covers admin hotel CRUD, the hotel API, and the Prisma relationships between hotels, rooms, and amenities. |
+| Moiz Hassan | 24I-2096 | Room details, booking form and price calculation, customer booking dashboard, rescheduling, cancellation, and admin booking confirmation. Covers the booking Server Action, ownership checks, and password-hash evidence in MongoDB. |
+
 
 - **ERD** [docs/erd.png](docs/erd.png)
 - **Project Repository** [Safar Stays](https://github.com/Moiz-Hassan-Sandhu/Safar-Stays). 
