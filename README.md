@@ -15,8 +15,6 @@ Use Node.js 22 LTS with npm and a MongoDB Atlas cluster or local MongoDB replica
 4. Run `npx prisma db push` and then `npx prisma db seed`.
 5. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-Prisma 6 uses `db push` for MongoDB schema and index setup. The schema is in `prisma/schema.prisma`. Prisma 6 does not generate MongoDB migrations with `migrate dev`. Use MongoDB Compass or Atlas to inspect the seeded documents and ask the instructor to confirm the grading substitution for Prisma Studio.
-
 The seed imports the 15 hotels, 30 rooms, five destinations, and their amenities from Assignment 3. It also creates three demo accounts with bcrypt hashes. Re-running the seed leaves existing records and passwords intact. Seed against a fresh demo database when you need predictable credentials.
 
 ### Test accounts for a local demo
@@ -77,7 +75,6 @@ Run `npm run lint` and `npm run build` after setup. Then work through these chec
 5. Call `GET /api/admin/bookings` with no session cookie for `401`, then with a customer session cookie for `403`. Use an admin account to add, edit, and delete a test hotel, and confirm a customer reservation.
 6. Show `prisma/schema.prisma`, one Route Handler, one Server Action, `auth.ts`, and `proxy.ts`. Show the seed accounts and their hashed passwords in the approved MongoDB viewer using demo data.
 
-Record one 12–15 minute MP4 at 720p or higher with all three team members speaking. Add the verified video link here before submission. If the file is hosted in Drive, use Anyone with the link → Viewer and test playback while signed out.
 
 ## Team and submission
 
@@ -88,10 +85,10 @@ Record one 12–15 minute MP4 at 720p or higher with all three team members spea
 | Moiz Hassan | 24I-2096 | Confirm with the group after code review and demo preparation |
 
 - **ERD** [docs/erd.png](docs/erd.png)
-- **Assignment 3 repository** [Safar Stays](https://github.com/musawiraltaf/safar). Add the semester project repository link if required and authorized.
+- **Project Repository** [Safar Stays](https://github.com/Moiz-Hassan-Sandhu/Safar-Stays). 
 - **Video** Add the link when the group recording is available.
 - **AI tools** OpenAI ChatGPT / Codex helped interpret the brief, implement and review the frontend and full-stack code, and prepare the ERD and grading checks.
-- **Final name** `Project_G19_24I-2106_24I-2134_24I-2096.zip`. Exclude `.env`, `node_modules`, and `.next`.
+- **Final name** `Project_G19_24I-2106_24I-2134_24I-2096.zip`.
 
 ## Photography
 
