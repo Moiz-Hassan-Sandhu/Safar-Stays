@@ -84,7 +84,7 @@ Run `npm run lint` and `npm run build` after setup. Then work through these chec
 
 - **ERD** [docs/erd.png](docs/erd.png)
 - **Project Repository** [Safar Stays](https://github.com/Moiz-Hassan-Sandhu/Safar-Stays). 
-- **Video** Add the link when the group recording is available.
+- **Video** https://drive.google.com/file/d/1zULMH3LVEZNE06Zn__h_OVKI_gL0-MOL/view?usp=sharing.
 - **AI tools** OpenAI ChatGPT / Codex helped interpret the brief, implement and review the frontend and full-stack code, and prepare the ERD and grading checks.
 - **Final name** `Project_G19_24I-2106_24I-2134_24I-2096.zip`.
 
