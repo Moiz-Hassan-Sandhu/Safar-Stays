@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(USER)
+  bookings     Booking[]
+}
+
+model Destination {
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId
+  city   String  @unique
+  region String
+  hotels Hotel[]
+}
+
+model Hotel {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  slug          String      @unique
+  name          String
+  style         String
+  description   String
+  image         String
+  position      Int         @default(1000)
+  destinationId String      @db.ObjectId
+  destination   Destination @relation(fields: [destinationId], references: [id])
+  rooms         Room[]
+
+  @@index([destinationId])
+}
+
+model Room {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  slug            String        @unique
+  name            String
+  rate            Int
+  image           String
+  capacity        Int
+  position        Int           @default(0)
+  bookingRevision Int           @default(0)
+  hotelId         String        @db.ObjectId
+  hotel           Hotel         @relation(fields: [hotelId], references: [id])
+  amenities       RoomAmenity[]
+  bookings        Booking[]
+
+  @@index([hotelId])
+}
+
+model Amenity {
+  id    String        @id @default(auto()) @map("_id") @db.ObjectId
+  name  String        @unique
+  rooms RoomAmenity[]
+}
+
+model RoomAmenity {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  roomId    String  @db.ObjectId
+  amenityId String  @db.ObjectId
+  position  Int
+  room      Room    @relation(fields: [roomId], references: [id])
+  amenity   Amenity @relation(fields: [amenityId], references: [id])
+
+  @@unique([roomId, amenityId])
+  @@index([amenityId])
+}
+
+model Booking {
+  id        String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String        @db.ObjectId
+  roomId    String        @db.ObjectId
+  guestName String
+  arrival   DateTime
+  departure DateTime
+  rate      Int
+  total     Int
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id])
+  room      Room          @relation(fields: [roomId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([roomId, status, arrival, departure])
+}

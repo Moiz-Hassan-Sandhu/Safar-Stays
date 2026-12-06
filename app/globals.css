@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f4;
+  --color-ink: #262923;
+  --color-clay: #745139;
+  --color-line: #d9d6cf;
+}
+/* One scale for navigation, content, form controls and headings. */
+:root {
+  --body: 16px;
+  --section: 24px;
+  --title: 44px;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font:
+    var(--body)/1.55 "Segoe UI",
+    sans-serif;
+}
+.wrap {
+  width: min(1240px, 92%);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+h1 {
+  font-size: var(--title);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h2,
+h3,
+.brand {
+  font-size: var(--section);
+  line-height: 1.17;
+  letter-spacing: -0.026em;
+}
+.brand {
+  font-style: italic;
+  color: inherit;
+  white-space: nowrap;
+}
+.brand img {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: -7px;
+}
+.brand span {
+  font-style: normal;
+  letter-spacing: -0.055em;
+}
+.nav-link:hover,
+.back:hover,
+.section-title a:hover,
+.card:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cover {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  margin-top: 24px;
+  background: #303a2e;
+  color: #fff9e9;
+}
+.cover-copy {
+  padding: clamp(26px, 4.3vw, 65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
+}
+.cover-label {
+  color: #e2d2ae;
+}
+.cover-copy h1 {
+  max-width: 12ch;
+}
+.cover-copy > p {
+  max-width: 34ch;
+}
+.cover-copy .action {
+  margin-top: 6px;
+  background: #f3e9d5;
+  color: #2f362c;
+}
+.cover-copy .action:hover {
+  background: white;
+}
+.cover-photo {
+  position: relative;
+  min-height: 425px;
+}
+.cover-photo img {
+  position: absolute;
+  inset: 0;
+}
+.cover-photo figcaption {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: #242b24ed;
+  color: white;
+  padding: 7px 13px;
+}
+.cover-photo figcaption a:hover {
+  text-decoration: underline;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.section-title a,
+.back {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section-title a {
+  white-space: nowrap;
+}
+.eyebrow,
+.small,
+.lead {
+  color: #575c50;
+}
+.heading {
+  padding-block: 36px 24px;
+}
+.heading h1 {
+  margin-top: 8px;
+}
+.lead {
+  max-width: 55ch;
+  margin-top: 15px;
+}
+.action,
+button.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: #303a2e;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 3px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.action:hover,
+button.primary:hover {
+  background: #46543f;
+}
+.back {
+  display: inline-block;
+  margin-top: 22px;
+}
+.card {
+  display: block;
+}
+.card img {
+  transition: transform 0.25s ease;
+}
+.card:hover img {
+  transform: scale(1.02);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+input,
+select {
+  font: inherit;
+  font-weight: 400;
+  background: white;
+  color: var(--color-ink);
+  border: 1px solid #929687;
+  border-radius: 3px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+}
+.panel {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--color-line);
+  background: #fffefa;
+}
+.error {
+  color: #922e23;
+}
+:focus-visible {
+  outline: 3px solid #b87530;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .cover {
+    grid-template-columns: 1fr;
+  }
+  .cover-copy {
+    gap: 14px;
+  }
+  .cover-photo {
+    min-height: 260px;
+  }
+  .cover-copy h1 {
+    max-width: 16ch;
+  }
+  .cover-photo figcaption {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card img {
+    transition: none;
+  }
+  .card:hover img {
+    transform: none;
+  }
+}
+
+.site-header {
+  background: #344a41;
+  color: #fff6df;
+  border-bottom: 3px solid #c99d63;
+}
+.site-footer {
+  background: #263b33;
+  color: #fff6df;
+  border-top: 3px solid #c99d63;
+}
+.site-footer .small {
+  color: #e6d8bb;
+}
+.hotel-card {
+  background: #e0e8d8;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.hotel-card[data-city="Lahore"] {
+  background: #f0d9cc;
+}
+.hotel-card[data-city="Sukkur"] {
+  background: #d8e9e6;
+}
+.hotel-card[data-city="Skardu"] {
+  background: #dfe4ee;
+}
+.hotel-card[data-city="Islamabad"] {
+  background: #efe4c6;
+}
